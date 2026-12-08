@@ -1,24 +1,60 @@
 package com.example.elrincongamer;
 
+import android.app.Activity;
 import android.os.Bundle;
+import android.graphics.Color;
+import android.widget.EditText;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowCompat;
-import androidx.core.view.WindowInsetsCompat;
+import com.example.elrincongamer.R;
 
-public class MainActivity extends AppCompatActivity {
+public class MainActivity extends Activity {
+
+    private EditText etUsuario;
+    private EditText etPassword;
+    private TextView btnEntrar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        WindowCompat.enableEdgeToEdge(getWindow());
+
+        // Configurar colores del sistema
+        getWindow().setStatusBarColor(Color.rgb(16, 20, 18));
+        getWindow().setNavigationBarColor(Color.rgb(11, 15, 14));
+
+        // Cargar el diseño XML
         setContentView(R.layout.activity_main);
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
+
+        // Conectar elementos XML con Java
+        etUsuario = findViewById(R.id.etUsuario);
+        etPassword = findViewById(R.id.etPassword);
+        btnEntrar = findViewById(R.id.btnEntrar);
+
+        // Evento del botón Entrar
+        btnEntrar.setOnClickListener(v -> {
+
+            String usuario = etUsuario.getText().toString().trim();
+            String password = etPassword.getText().toString();
+
+            if (usuario.isEmpty()) {
+
+                etUsuario.setError("Introduce tu usuario");
+
+            } else if (password.isEmpty()) {
+
+                etPassword.setError("Introduce tu contraseña");
+
+            } else {
+
+                Toast.makeText(
+                        MainActivity.this,
+                        "¡Bienvenido a Rincón Gamer, " + usuario + "!",
+                        Toast.LENGTH_SHORT
+                ).show();
+
+            }
+
         });
     }
 }
