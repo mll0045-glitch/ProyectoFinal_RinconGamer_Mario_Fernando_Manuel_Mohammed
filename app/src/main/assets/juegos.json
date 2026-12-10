@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "titulo": "Marvel Wolverine",
+    "genero": "Aventura · Acción",
+    "plataforma": "PS5",
+    "estado": "Jugando",
+    "valoracion": 4.0,
+    "portada": "wolverine"
+  },
+  {
+    "id": 2,
+    "titulo": "Uncharted 4",
+    "genero": "Aventura · Acción",
+    "plataforma": "PS4",
+    "estado": "Pendiente",
+    "valoracion": 4.0,
+    "portada": "uncharted4"
+  },
+  {
+    "id": 3,
+    "titulo": "Hollow Knight Silksong",
+    "genero": "Aventura · Metroidvania",
+    "plataforma": "Todas las plataformas",
+    "estado": "Completado",
+    "valoracion": 4.0,
+    "portada": "silksong"
+  }
+]

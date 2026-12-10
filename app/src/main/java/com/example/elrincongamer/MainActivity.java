@@ -6,7 +6,7 @@ import android.graphics.Color;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-
+import android.content.Intent;
 import com.example.elrincongamer.R;
 
 public class MainActivity extends Activity {
@@ -31,7 +31,8 @@ public class MainActivity extends Activity {
         etPassword = findViewById(R.id.etPassword);
         btnEntrar = findViewById(R.id.btnEntrar);
 
-        // Evento del botón Entrar
+
+// Evento del botón Entrar
         btnEntrar.setOnClickListener(v -> {
 
             String usuario = etUsuario.getText().toString().trim();
@@ -53,6 +54,18 @@ public class MainActivity extends Activity {
                         Toast.LENGTH_SHORT
                 ).show();
 
+                // Cambiar a la pantalla de Colección
+                Intent intent = new Intent(
+                        MainActivity.this,
+                        ColeccionActivity.class
+                );
+
+                intent.putExtra("nombreUsuario", usuario);
+
+                startActivity(intent);
+
+                // Cerrar la pantalla de inicio de sesión
+                finish();
             }
 
         });
