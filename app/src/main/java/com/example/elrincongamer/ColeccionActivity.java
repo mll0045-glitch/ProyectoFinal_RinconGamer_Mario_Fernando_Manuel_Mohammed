@@ -1,12 +1,14 @@
 package com.example.elrincongamer;
 
+import android.app.Activity;
+import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Bundle;
-import android.view.View;
+import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import android.app.Activity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -33,6 +35,8 @@ public class ColeccionActivity extends Activity {
     private TextView btnPendiente;
     private TextView btnCompletado;
 
+    private LinearLayout btnPerfil;
+
     private JuegoAdapter adapter;
 
     private final List<Juego> todosLosJuegos = new ArrayList<>();
@@ -48,26 +52,66 @@ public class ColeccionActivity extends Activity {
 
         setContentView(R.layout.coleccion_activity);
 
-        txtNombreUsuario = findViewById(R.id.txtNombreUsuario);
-
-        String nombreUsuario = getIntent().getStringExtra("nombreUsuario");
-
-        if (nombreUsuario != null && !nombreUsuario.isEmpty()) {
-            txtNombreUsuario.setText("Biblioteca de " + nombreUsuario);
-        }
 
         inicializarVistas();
 
+        if (txtNombreUsuario == null ||
+                recyclerJuegos == null ||
+                txtTotal == null ||
+                txtJugando == null ||
+                txtCompletados == null ||
+                txtPendientes == null ||
+                btnTodos == null ||
+                btnJugando == null ||
+                btnPendiente == null ||
+                btnCompletado == null ||
+                btnPerfil == null) {
+
+            Toast.makeText(
+                    this,
+                    "Error: revisa los ID de coleccion_activity.xml",
+                    Toast.LENGTH_LONG
+            ).show();
+
+            finish();
+            return;
+        }
+
+        // Se encarga de recuperar el nombre de usuario
+        SharedPreferences preferencias =
+                getSharedPreferences("Perfil", MODE_PRIVATE);
+
+        String nombreUsuario = preferencias.getString(
+                "nombre",
+                getIntent().getStringExtra("nombreUsuario")
+        );
+
+        if (nombreUsuario == null || nombreUsuario.isEmpty()) {
+            nombreUsuario = "AlexElGamer";
+        }
+
+        txtNombreUsuario.setText("Biblioteca de " + nombreUsuario);
+
+        // Permite cargar los juegos
         cargarJuegosJSON();
 
+        // Se encarga de configurar la lista
         configurarRecyclerView();
 
+        // Esto es para actualizar las estadisticas
         actualizarEstadisticas();
 
+        // Permite configurar los filtros
         configurarFiltros();
+
+        // Configura la navegacion
+        configurarNavegacion();
     }
 
+    // Se encraga de inicializar las vistas
     private void inicializarVistas() {
+
+        txtNombreUsuario = findViewById(R.id.txtNombreUsuario);
 
         recyclerJuegos = findViewById(R.id.recyclerJuegos);
 
@@ -80,10 +124,25 @@ public class ColeccionActivity extends Activity {
         btnJugando = findViewById(R.id.btnJugando);
         btnPendiente = findViewById(R.id.btnPendiente);
         btnCompletado = findViewById(R.id.btnCompletado);
+
+        btnPerfil = findViewById(R.id.btnPerfil);
     }
 
-    // LEER JSON LOCAL
+    // Esta es la navegacion inferior
+    private void configurarNavegacion() {
 
+        btnPerfil.setOnClickListener(v -> {
+
+            Intent intent = new Intent(
+                    ColeccionActivity.this,
+                    Ajuste.class
+            );
+
+            startActivity(intent);
+        });
+    }
+
+    // Se en carga de leer el json en local
     private void cargarJuegosJSON() {
 
         try {
@@ -133,6 +192,7 @@ public class ColeccionActivity extends Activity {
         }
     }
 
+    // Se encarga de configurar el recyclerView
     private void configurarRecyclerView() {
 
         recyclerJuegos.setLayoutManager(
@@ -146,6 +206,7 @@ public class ColeccionActivity extends Activity {
         recyclerJuegos.setNestedScrollingEnabled(true);
     }
 
+    // Permite actualizar las estadisticas
     private void actualizarEstadisticas() {
 
         int jugando = 0;
@@ -154,7 +215,9 @@ public class ColeccionActivity extends Activity {
 
         for (Juego juego : todosLosJuegos) {
 
-            switch (juego.getEstado().toLowerCase()) {
+            String estado = juego.getEstado().toLowerCase();
+
+            switch (estado) {
 
                 case "jugando":
                     jugando++;
@@ -181,6 +244,7 @@ public class ColeccionActivity extends Activity {
         txtPendientes.setText(String.valueOf(pendientes));
     }
 
+    // Se encarga de configurar los filtros
     private void configurarFiltros() {
 
         btnTodos.setOnClickListener(v -> aplicarFiltro("Todos"));
@@ -190,8 +254,11 @@ public class ColeccionActivity extends Activity {
         btnPendiente.setOnClickListener(v -> aplicarFiltro("Pendiente"));
 
         btnCompletado.setOnClickListener(v -> aplicarFiltro("Completado"));
+
+        actualizarBotones();
     }
 
+    // Permite aplicar filtro
     private void aplicarFiltro(String filtro) {
 
         filtroActual = filtro;
@@ -217,6 +284,7 @@ public class ColeccionActivity extends Activity {
         actualizarBotones();
     }
 
+    // Permite actualizar la apariencia de los filtros
     private void actualizarBotones() {
 
         TextView[] botones = {

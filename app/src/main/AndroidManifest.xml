@@ -3,28 +3,30 @@
 
     <application
         android:allowBackup="true"
-        android:label="Rincón Gamer"
+        android:label="Rincon Gamer"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true">
 
-        <!-- Pantalla principal -->
         <activity
             android:name="com.example.elrincongamer.MainActivity"
             android:exported="true">
 
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
         </activity>
 
-        <!-- Pantalla de colección -->
         <activity
             android:name="com.example.elrincongamer.ColeccionActivity"
-            android:exported="false"/>
+            android:exported="false" />
+
+        <activity
+            android:name="com.example.elrincongamer.Ajuste"
+            android:exported="false" />
 
     </application>
 

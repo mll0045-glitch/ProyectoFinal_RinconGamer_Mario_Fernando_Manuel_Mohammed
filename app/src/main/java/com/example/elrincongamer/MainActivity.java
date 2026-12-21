@@ -7,7 +7,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import android.content.Intent;
-import com.example.elrincongamer.R;
+import android.content.SharedPreferences;
 
 public class MainActivity extends Activity {
 
@@ -19,20 +19,15 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        // Configurar colores del sistema
         getWindow().setStatusBarColor(Color.rgb(16, 20, 18));
         getWindow().setNavigationBarColor(Color.rgb(11, 15, 14));
 
-        // Cargar el diseño XML
         setContentView(R.layout.activity_main);
 
-        // Conectar elementos XML con Java
         etUsuario = findViewById(R.id.etUsuario);
         etPassword = findViewById(R.id.etPassword);
         btnEntrar = findViewById(R.id.btnEntrar);
 
-
-// Evento del botón Entrar
         btnEntrar.setOnClickListener(v -> {
 
             String usuario = etUsuario.getText().toString().trim();
@@ -54,7 +49,15 @@ public class MainActivity extends Activity {
                         Toast.LENGTH_SHORT
                 ).show();
 
-                // Cambiar a la pantalla de Colección
+                // Guarda el nombre de usuario
+                SharedPreferences preferencias =
+                        getSharedPreferences("Perfil", MODE_PRIVATE);
+
+                preferencias.edit()
+                        .putString("nombre", usuario)
+                        .apply();
+
+                // Permite abrir la configuracion
                 Intent intent = new Intent(
                         MainActivity.this,
                         ColeccionActivity.class
@@ -64,10 +67,8 @@ public class MainActivity extends Activity {
 
                 startActivity(intent);
 
-                // Cerrar la pantalla de inicio de sesión
                 finish();
             }
-
         });
     }
 }

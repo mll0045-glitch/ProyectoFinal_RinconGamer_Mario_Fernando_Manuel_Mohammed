@@ -4,9 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    android:background="#0D1112">
+    android:background="#101318">
 
-    <!-- CABECERA -->
+    <!-- Esta es la cabecera -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -47,7 +47,7 @@
             android:id="@+id/txtNombreUsuario"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Bilioteca de "
+            android:text="Biblioteca de"
             android:textColor="#00D5DE"
             android:textSize="14sp"
             android:textStyle="bold"
@@ -64,7 +64,7 @@
 
     </LinearLayout>
 
-    <!-- FILTROS -->
+    <!-- Estos son los filtros -->
     <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -135,7 +135,7 @@
         </LinearLayout>
     </HorizontalScrollView>
 
-    <!-- ESTADISTICAS -->
+    <!-- ESTADÍSTICAS -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="65dp"
@@ -168,6 +168,7 @@
                 android:textSize="9sp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
+
         </LinearLayout>
 
         <View
@@ -197,6 +198,7 @@
                 android:textSize="9sp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
+
         </LinearLayout>
 
         <View
@@ -226,33 +228,33 @@
                 android:textSize="9sp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
+
         </LinearLayout>
 
     </LinearLayout>
 
-    <!-- LISTA DE JUEGOS -->
+    <!-- Esta es la lista de juegos -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerJuegos"
         android:layout_width="match_parent"
-        android:layout_height="353dp"
+        android:layout_height="0dp"
         android:layout_weight="1"
         android:clipToPadding="false"
         android:paddingStart="15dp"
         android:paddingTop="10dp"
         android:paddingEnd="15dp"
-        android:scrollbars="none" />
+        android:scrollbars="none"/>
 
-    <!-- VER MAS -->
-
-    <!-- NAVEGACION INFERIOR -->
+    <!-- Esta es la navegacion inferior -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="58dp"
         android:orientation="horizontal"
         android:gravity="center"
-        android:background="#101516"
+        android:background="#151B20"
         android:elevation="8dp">
 
+        <!-- Esta es la coleccion -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -274,8 +276,10 @@
                 android:textStyle="bold"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
+
         </LinearLayout>
 
+        <!-- Este es el bucador -->
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -296,14 +300,20 @@
                 android:textSize="10sp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
+
         </LinearLayout>
 
+        <!-- Y este es el perfil -->
         <LinearLayout
+            android:id="@+id/btnPerfil"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:clickable="true"
+            android:focusable="true"
+            android:background="?android:attr/selectableItemBackground">
 
             <TextView
                 android:text="♙"
@@ -318,6 +328,7 @@
                 android:textSize="10sp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"/>
+
         </LinearLayout>
 
     </LinearLayout>
